@@ -6,6 +6,7 @@ plugins {
 
 group = 'com.pure'
 version = '0.0.1-SNAPSHOT'
+description = 'API REST de Pure.com'
 
 java {
 	toolchain {
@@ -18,19 +19,43 @@ repositories {
 }
 
 dependencies {
-	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	// Web MVC para exponer la API REST
 	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
-	compileOnly 'org.projectlombok:lombok'
-	developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+	// Spring Data JPA e Hibernate
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+	// Validaciones de los DTO
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+	// Spring Security con Basic Auth y BCrypt
+	implementation 'org.springframework.boot:spring-boot-starter-security'
+
+	// Driver de MySQL para desarrollo local
 	runtimeOnly 'com.mysql:mysql-connector-j'
-	annotationProcessor 'org.projectlombok:lombok'
-	testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
-	testImplementation 'org.springframework.boot:spring-boot-starter-validation-test'
+
+	// Driver de MariaDB para produccion
+	runtimeOnly 'org.mariadb.jdbc:mariadb-java-client'
+
+	// Pruebas de la capa web
 	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
-	testCompileOnly 'org.projectlombok:lombok'
+
+	// Base temporal para ejecutar las pruebas sin MySQL
+	testRuntimeOnly 'com.h2database:h2'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-	testAnnotationProcessor 'org.projectlombok:lombok'
+
+	// MariaBD
+	runtimeOnly 'org.mariadb.jdbc:mariadb-java-client'
+}
+
+// Codigo fuente en UTF-8 para conservar acentos en cualquier sistema operativo
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+}
+
+// Solo se genera el jar ejecutable
+tasks.named('jar') {
+	enabled = false
 }
 
 tasks.named('test') {
